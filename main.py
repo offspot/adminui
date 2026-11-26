@@ -1,6 +1,6 @@
 import os
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
@@ -8,6 +8,10 @@ from adminui.constants import STATIC_DIR
 from adminui.setup import prepare_context
 
 prepare_context()
+
+
+async def heath_check(request: Request) -> Response:
+    return Response("OK")
 
 
 def create_app(*, debug: bool = True):
@@ -46,6 +50,7 @@ def create_app(*, debug: bool = True):
     app.include_router(router=password)
     app.include_router(router=bootorder)
     app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+    app.add_route("/healthz", heath_check, ["GET"])
 
     return app
 

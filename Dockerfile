@@ -1,4 +1,4 @@
-FROM alpine:3.22
+FROM alpine:3.24
 LABEL org.opencontainers.image.source=https://github.com/offspot/adminui
 
 RUN apk add --no-cache curl dumb-init yaml python3
@@ -21,7 +21,7 @@ RUN \
     && curl -L -O https://github.com/twbs/bootstrap/releases/download/v5.3.8/bootstrap-5.3.8-dist.zip \
         && unzip -o bootstrap-5.3.8-dist.zip -d ${STATIC_DIR}/ \
         && rm -f bootstrap-5.3.8-dist.zip \
-    && apk del curl \
+    && apk del \
     # WARN: this break apk but saves a lot of space
     # it's OK on prod but comment it during dev if you need packages
     && apk del apk-tools ca-certificates-bundle
@@ -40,6 +40,8 @@ RUN \
     && rm -rf /root/.cache/pip
 
 EXPOSE 80
+
+HEALTHCHECK --interval=5s --timeout=2s --start-period=5s --start-interval=2s --retries=3 CMD ["curl", "-f", "http://localhost/healthz"]
 ENTRYPOINT ["/usr/bin/dumb-init", "--"]
 CMD ["/src/.venv/bin/fastapi", "run", "--host", "0.0.0.0", "--port", "80"]
 

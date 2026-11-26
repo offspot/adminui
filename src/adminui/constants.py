@@ -28,3 +28,15 @@ HOSTAPD_CONF_PATH = Path(os.getenv("HOSTAPD_CONF_PATH") or "/etc/hostapd/hostapd
 
 logging.basicConfig(level=logging.DEBUG if bool(os.getenv("DEBUG")) else logging.INFO)
 logger = logging.getLogger("adminui")
+
+
+class EndpointFilter(logging.Filter):
+    def filter(self, record: logging.LogRecord) -> bool:
+        return (
+            record.args  # type: ignore
+            and len(record.args) >= 3
+            and record.args[2] != "/healthz"  # type: ignore
+        )
+
+
+logging.getLogger("uvicorn.access").addFilter(EndpointFilter())
