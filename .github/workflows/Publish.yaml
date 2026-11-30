@@ -10,22 +10,16 @@ on:
 jobs:
   dashboard:
     name: Publish adminui Image
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v5
-      - name: Publish dashboard Image
-        uses: openzim/docker-publish-action@v10
-        with:
-          image-name: offspot/adminui
-          on-master: dev
-          build-args:
-            VERSION={tag}
-          tag-pattern: /^([0-9.]+)$/
-          restrict-to: offspot/adminui
-          platforms: |
-            linux/amd64
-            linux/arm64
-          registries: ghcr.io
-          credentials:
-            GHCRIO_USERNAME=${{ secrets.GHCR_USERNAME }}
-            GHCRIO_TOKEN=${{ secrets.GHCR_TOKEN }}
+    if: github.repository == 'offspot/adminui'
+    uses: openzim/overview/.github/workflows/docker-publish.yaml@v1
+    with:
+      image-name: offspot/adminui
+      build-args: VERSION={tag}
+      platforms: |
+        linux/amd64
+        linux/arm64
+      on-main: dev
+      tag-pattern: /^([0-9.]+)$/
+    secrets:
+      ghcr_username: ${{ secrets.GHCR_USERNAME }}
+      ghcr_token: ${{ secrets.GHCR_TOKEN }}
