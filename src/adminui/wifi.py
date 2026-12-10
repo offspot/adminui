@@ -112,7 +112,7 @@ def config_update(
             context.wifi_passphrase = None if data.open else data.passphrase
         except Exception as exc:
             logger.error(f"failed to record WiFi conf: {exc}")
-            logger.exception(exc)
+            logger.exception("Error")
             errors["all"] = f"Failed to record changes: [{type(exc).__name__}] {exc!s}"
         else:
             return templates.TemplateResponse(

@@ -6,7 +6,7 @@ from typing import Any, TypeAlias
 
 from offspot_config.utils.yaml import yaml_dump, yaml_load
 
-from adminui.constants import LATEST_YAML_PATH, OFFSPOT_YAML_PATH
+from adminui.constants import LATEST_CONFIG_PATH, OFFSPOT_CONFIG_PATH
 
 ValidateResult: TypeAlias = tuple[bool, dict[str, str]]
 
@@ -20,15 +20,15 @@ def read_yaml_config(path: Path) -> dict[str, Any]:
 
 
 def read_offspot_conf() -> dict[str, Any]:
-    return read_yaml_config(OFFSPOT_YAML_PATH)
+    return read_yaml_config(OFFSPOT_CONFIG_PATH)
 
 
 def read_latest_conf() -> dict[str, Any]:
-    return read_yaml_config(LATEST_YAML_PATH)
+    return read_yaml_config(LATEST_CONFIG_PATH)
 
 
 def save_offspot_conf(conf: dict[str, Any]):
-    OFFSPOT_YAML_PATH.write_text("---\n" if not conf else yaml_dump(conf))
+    OFFSPOT_CONFIG_PATH.write_text("---\n" if not conf else yaml_dump(conf))
 
 
 def run_command(args: list[str]) -> CompletedProcess[str]:

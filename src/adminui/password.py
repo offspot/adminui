@@ -1,9 +1,8 @@
-import string
 from typing import Annotated, Self
 
 from fastapi import APIRouter, Depends, Form, Request, Response
 from fastapi.templating import Jinja2Templates
-from offspot_runtime.checks import CheckResponse
+from offspot_runtime.checks import is_valid_admin_password
 from pydantic.main import BaseModel
 
 from adminui.auth.session import Session
@@ -20,18 +19,6 @@ templates = Jinja2Templates(directory=TEMPLATES_DIR)
 context = Context.get()
 
 
-def is_valid_admin_pwd(admin_pwd: str) -> CheckResponse:
-    # should move to offspot-config
-
-    if len(admin_pwd) <= 31 and set(admin_pwd) <= set(
-        string.ascii_uppercase + string.ascii_lowercase + string.digits + "-" + "_"
-    ):
-        return CheckResponse(True)
-    return CheckResponse(
-        False, "Invalid password: max 31 chars. letters, numbers, _ and -"
-    )
-
-
 class PasswordFormData(BaseModel):
     value: str
     model_config = {"extra": "forbid"}
@@ -44,7 +31,7 @@ class PasswordFormData(BaseModel):
 
     def validate(self) -> ValidateResult:
         errors = {}
-        valid = is_valid_admin_pwd(self.value)
+        valid = is_valid_admin_password(self.value)
         if not valid:
             errors["value"] = valid.help_text
         return not errors, errors

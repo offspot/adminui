@@ -15,12 +15,12 @@ Its configuration is done via environment variables, with sensible defaults.
 | `SESSION_COOKIE_NAME` | `session_id` | Name of cookie storing the session ID |
 | `DEFAULT_SESSION_DURATION_MN` | `60` | Nb of minutes a session is valid for |
 | `BRIDGE_SOCKET` | `/run/offspot/mekhenet.sock` | Path to the base-image Host Bridge service socket (to send host commands like reboot, etc.) |
-| `OFFSPOT_YAML_PATH` | `/boot/firmware/offspot.yaml` | Path to the offspot.yaml config file (to write changes) |
-| `LATEST_YAML_PATH` | `/etc/offspot/latest.yaml` | Path to latest.yaml config file (to read last config from) |
+| `OFFSPOT_CONFIG_PATH` | `/boot/firmware/offspot.yaml` | Path to the offspot.yaml config file (to write changes) |
+| `LATEST_CONFIG_PATH` | `/etc/offspot/latest.yaml` | Path to latest.yaml config file (to read last config from) |
 | `DOCKER_COMPOSE_PATH` | `/etc/docker/compose.yaml` | Path to the offspot Docer compose file (to read envs from) |
 | `HOSTAPD_CONF_PATH` | `/etc/hostapd/hostapd.conf` | Path to hostapd config file (to read WiFi conf from) |
 
-`BRIDGE_SOCKET`, `OFFSPOT_YAML_PATH`, `LATEST_YAML_PATH`, `DOCKER_COMPOSE_PATH`, `HOSTAPD_CONF_PATH` should be mounted from the Host. Those paths default are similar to their normal path on Host for simplicity.
+`BRIDGE_SOCKET`, `OFFSPOT_CONFIG_PATH`, `LATEST_CONFIG_PATH`, `DOCKER_COMPOSE_PATH`, `HOSTAPD_CONF_PATH` should be mounted from the Host. Those paths default are similar to their normal path on Host for simplicity.
 
 ## Development
 
